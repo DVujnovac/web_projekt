@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GPU Galaxy - Prodaja Grafičkih Kartica</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-container">
+            <a href="#home" class="logo">
+                <h1>🚀 GPU Galaxy</h1>
+            </a>
+            <nav class="nav">
+                <a href="#home" class="nav-link">Store</a>
+                <a href="#cart" class="cart-link">
+                    🛒 Cart
+                    <span id="cart-badge" class="cart-badge" style="display: none;">0</span>
+                </a>
+                <span id="user-info" class="user-info"></span>
+                <a href="#login" id="login-btn" class="nav-link auth-btn">Prijava</a>
+                <a href="#register" id="register-btn" class="nav-link auth-btn">Registracija</a>
+                <button id="logout-btn" class="nav-link auth-btn" style="display: none;">Odjava</button>
+                <a href="#admin" id="admin-btn" class="nav-link admin-btn" style="display: none;">Admin</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main id="app-content">
+        <section id="home" class="page active">
+            <div class="product-list-container">
+                <div class="product-list-header">
+                    <h2>Istražite našu GPU Galaxiju</h2>
+                    <p>Odaberite najbolju grafičku karticu za vaše potrebe</p>
+                </div>
+                <div id="product-grid" class="product-grid">
+                </div>
+            </div>
+        </section>
+
+
+        <section id="login" class="page" style="display: none;">
+            <div class="auth-container">
+                <div class="auth-form">
+                    <h2>Prijava</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email:</label>
+                            <input type="email" id="login-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Lozinka:</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Prijavi se</button>
+                    </form>
+                    <p class="auth-link">Nemate račun? <a href="#register">Registrirajte se</a></p>
+                    <div id="login-error" class="error-message" style="display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="page" style="display: none;">
+            <div class="auth-container">
+                <div class="auth-form">
+                    <h2>Registracija</h2>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-name">Ime i prezime:</label>
+                            <input type="text" id="register-name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email:</label>
+                            <input type="email" id="register-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Lozinka:</label>
+                            <input type="password" id="register-password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm">Potvrdi lozinku:</label>
+                            <input type="password" id="register-confirm" name="confirm" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Registriraj se</button>
+                    </form>
+                    <p class="auth-link">Već imate račun? <a href="#login">Prijavite se</a></p>
+                    <div id="register-error" class="error-message" style="display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cart" class="page" style="display: none;">
+            <div class="cart-container">
+                <h2> Moja Košarica</h2>
+                <div id="cart-content">
+                </div>
+            </div>
+        </section>
+
+        <section id="checkout" class="page" style="display: none;">
+            <div class="checkout-container">
+                <h2>Checkout</h2>
+                <div id="checkout-content">
+                    <form id="checkout-form" class="checkout-form">
+                        <div class="form-group">
+                            <label for="checkout-name">Ime i prezime</label>
+                            <input type="text" id="checkout-name" name="name" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-email">Email</label>
+                            <input type="email" id="checkout-email" name="email" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-address">Adresa za dostavu (ulica, broj, grad, poštanski broj)</label>
+                            <textarea id="checkout-address" name="shipping_address" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-note">Napomena (opcionalno)</label>
+                            <textarea id="checkout-note" name="note" rows="2"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Potvrdi narudžbu</button>
+                            <button type="button" class="btn btn-secondary" onclick="app.showPage('cart')">Natrag na košaricu</button>
+                        </div>
+                        <div id="checkout-error" class="error-message" style="display:none;margin-top:8px;"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="order-confirmation" class="page" style="display: none;">
+            <div class="confirmation-container">
+                <h2>Potvrda narudžbe</h2>
+                <div id="confirmation-content">
+                    <p id="confirmation-message"></p>
+                    <div id="confirmation-details"></div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" onclick="app.showPage('home')">Nastavi kupovati</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="profile" class="page" style="display: none;">
+            <div class="profile-container">
+                <h2>Moj Profil</h2>
+                <div id="profile-content">
+                </div>
+            </div>
+        </section>
+
+        <section id="admin" class="page" style="display: none;">
+            <div class="admin-container">
+                <h2>Admin Panel</h2>
+                <div class="admin-tabs">
+                    <button class="admin-tab-btn active" data-tab="products">Proizvodi</button>
+                    <button class="admin-tab-btn" data-tab="users">Korisnici</button>
+                    <button class="admin-tab-btn" data-tab="orders">Narudžbe</button>
+                </div>
+                <div id="products-panel" class="admin-tab-panel" style="display: block;">
+                    <div id="products-content">Učitavanje...</div>
+                </div>
+                <div id="users-panel" class="admin-tab-panel" style="display: none;">
+                    <div id="users-content">Učitavanje...</div>
+                </div>
+                <div id="orders-panel" class="admin-tab-panel" style="display: none;">
+                    <div id="orders-content">Učitavanje...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2025 GPU Galaxy. Sva prava zadržana.</p>
+    </footer>
+
+    <script src="./js/api.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/admin.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
